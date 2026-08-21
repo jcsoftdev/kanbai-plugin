@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "kanbai",
+  "description": "Automatic work tracking for kanbai boards — the branch you are on decides which task moves, without anyone remembering to move it.",
+  "owner": {
+    "name": "jcsoftdev",
+    "url": "https://github.com/jcsoftdev"
+  },
+  "plugins": [
+    {
+      "name": "kanbai",
+      "description": "Tracks work on a kanbai board from the coding session itself: the branch resolves to a task, status follows the work, and the notes worth saying at standup get written while you still remember them.",
+      "source": "./plugins/kanbai",
+      "category": "productivity"
+    }
+  ]
+}
