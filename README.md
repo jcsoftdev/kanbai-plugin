@@ -6,10 +6,14 @@ without anyone remembering to move it.
 
 ## Install
 
+```sh
+claude plugin marketplace add jcsoftdev/kanbai-plugin \
+  && claude plugin install kanbai@kanbai \
+  && claude plugin update kanbai@kanbai
 ```
-/plugin marketplace add jcsoftdev/kanbai-plugin
-/plugin install kanbai@kanbai
-```
+
+The same line installs and updates. Every step is idempotent, so
+there is no second command to look up later.
 
 Then, once per repository:
 
