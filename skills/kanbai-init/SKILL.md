@@ -47,28 +47,29 @@ only disagree.
 never runs.**
 
 The hooks are shell scripts. They are not the MCP client, they do not share its
-process, and they cannot borrow its credential. Check `~/.kanbai/credentials`:
+process, and they cannot borrow its credential. Check, in this order:
 
-- **It exists and has a `KANBAN_API_KEY`** — done. Say so and stop.
-- **`KANBAN_API_KEY` is set in the environment** — copy it, along with
-  `KANBAN_API_URL` if set.
-- **Neither** — the human is on the OAuth lane, where the token lives inside
-  the MCP client and never reaches the shell. There is nothing to copy. Tell
-  them to mint an API key in the kanbai web UI with the `task:read` and
-  `task:write` scopes, and paste it. One deliberate step, once per machine.
+- **The session-start line did not say tracking is off** — a credential is
+  already in place. Say so and stop.
+- **`~/.kanbai/credentials` has a `KANBAN_API_KEY`**, or **`KANBAN_API_KEY` is
+  set in the environment** — done. Say so and stop.
+- **None of those** — there is nothing to copy: on the OAuth lane the token
+  lives inside the MCP client and never reaches the shell. Tell the human to
+  mint an API key in the kanbai web UI with the `task:read` and `task:write`
+  scopes, then run `/plugin configure kanbai` and put it in the **kanbai API
+  key** field. Claude Code keeps it in its credential store. One deliberate
+  step, once per machine.
 
-Write it with mode `600`:
+Do NOT ask them to paste the key into the conversation: it would stay in the
+transcript. If they cannot use the plugin's own field, they can create
+`~/.kanbai/credentials` themselves, with mode `600`:
 
 ```sh
-mkdir -p ~/.kanbai && chmod 700 ~/.kanbai
-cat > ~/.kanbai/credentials <<EOF
-KANBAN_API_URL=<the api base url, including /api>
+KANBAN_API_URL=https://api.kanbai.jcsoftdev.com/api
 KANBAN_API_KEY=<the key>
-EOF
-chmod 600 ~/.kanbai/credentials
 ```
 
-Never echo the key back into the transcript after writing it.
+Never print the key.
 
 ## 4. Report the tracking mode
 

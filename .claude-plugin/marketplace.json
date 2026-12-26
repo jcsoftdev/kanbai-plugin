@@ -10,7 +10,7 @@
     {
       "name": "kanbai",
       "description": "Tracks work on a kanbai board from the coding session itself: the branch resolves to a task, status follows the work, and the notes worth saying at standup get written while you still remember them.",
-      "source": "./plugins/kanbai",
+      "source": "./",
       "category": "productivity"
     }
   ]

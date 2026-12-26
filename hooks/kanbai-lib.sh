@@ -24,10 +24,14 @@ set -uo pipefail
 # entire cohort, so `kanbai-init` writes a file and both lanes read it.
 #
 # The environment WINS when set, so a developer who exports the key per shell
-# never has to keep the two in sync.
+# never has to keep the two in sync. Next comes the plugin's own `api_key`
+# option, which Claude Code asks for, keeps in its credential store and exports
+# to hooks as CLAUDE_PLUGIN_OPTION_API_KEY — the only lane where the key never
+# passes through the conversation. The file is last.
 KANBAI_CREDENTIALS="${KANBAI_CREDENTIALS:-$HOME/.kanbai/credentials}"
 
 kanbai_load_credentials() {
+  KANBAN_API_KEY="${KANBAN_API_KEY:-${CLAUDE_PLUGIN_OPTION_API_KEY:-}}"
   if [ -z "${KANBAN_API_KEY:-}" ] && [ -r "$KANBAI_CREDENTIALS" ]; then
     # Parsed line by line rather than `source`d: this file holds a secret and
     # is edited by hand, and `source` would execute anything a stray backtick
@@ -99,6 +103,16 @@ kanbai_api() {
     curl -sf --connect-timeout 2 --max-time 3 -X "$method" "${KANBAN_API_URL}${path}" \
       -H "x-api-key: ${KANBAN_API_KEY}" 2>/dev/null
   fi
+}
+
+# Resolves the current directory to its project and repo. The path goes through
+# curl's own encoder: pasted into the URL, a directory with a space in its name
+# makes curl reject the whole URL, and the hook then reports a linked directory
+# as not linked.
+kanbai_resolve_workspace() {
+  curl -sf --connect-timeout 2 --max-time 3 -G "${KANBAN_API_URL}/projects/workspace/resolve" \
+    -H "x-api-key: ${KANBAN_API_KEY}" \
+    --data-urlencode "path=$(pwd)" 2>/dev/null
 }
 
 # --- Session file -------------------------------------------------------------

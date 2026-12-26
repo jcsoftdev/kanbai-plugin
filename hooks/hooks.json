@@ -8,7 +8,8 @@
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/kanbai-context.sh\"",
             "shell": "bash",
-            "timeout": 6
+            "timeout": 6,
+            "statusMessage": "Resolving kanbai task for this branch..."
           }
         ]
       }

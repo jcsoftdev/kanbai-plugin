@@ -1,0 +1,38 @@
+{
+  "name": "kanbai",
+  "displayName": "kanbai",
+  "description": "Automatic work tracking for kanbai boards. A branch is the unit of tracking: the session resolves it to a task and the board follows the work instead of waiting to be told.",
+  "version": "1.1.0",
+  "author": {
+    "name": "jcsoftdev",
+    "url": "https://github.com/jcsoftdev"
+  },
+  "homepage": "https://kanbai.jcsoftdev.com",
+  "repository": "https://github.com/jcsoftdev/kanbai-plugin",
+  "license": "MIT",
+  "keywords": [
+    "kanban",
+    "task-tracking",
+    "standup",
+    "git",
+    "project-management"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/jcsoftdev/kanbai-plugin#readme",
+  "supportUrl": "https://github.com/jcsoftdev/kanbai-plugin/issues",
+  "privacyPolicyUrl": "https://kanbai.jcsoftdev.com/privacy",
+  "network": {
+    "hosts": [
+      "api.kanbai.jcsoftdev.com"
+    ]
+  },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "kanbai API key",
+      "description": "Lets the tracking hooks report to your board. Create one on the API Keys page of the kanbai web app with the task:read and task:write scopes. Leave it empty to keep automatic tracking off.",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

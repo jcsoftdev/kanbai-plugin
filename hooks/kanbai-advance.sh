@@ -37,7 +37,7 @@ kanbai_load_credentials || exit 0
 
 resolve_ids() {
   local workspace
-  workspace=$(kanbai_api GET "/projects/workspace/resolve?path=$(pwd)") || return 1
+  workspace=$(kanbai_resolve_workspace) || return 1
   project_id=$(kanbai_json_field "$workspace" project_id)
   repo_id=$(kanbai_json_field "$workspace" repo_id)
   [ -n "$project_id" ] && [ -n "$repo_id" ]

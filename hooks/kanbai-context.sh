@@ -26,7 +26,7 @@ if ! kanbai_load_credentials; then
   exit 0
 fi
 
-workspace=$(kanbai_api GET "/projects/workspace/resolve?path=$(pwd)") || workspace=''
+workspace=$(kanbai_resolve_workspace) || workspace=''
 if [ -z "$workspace" ]; then
   # A 404 here is the ordinary state of an unbound directory, not a fault.
   kanbai_emit_context "kanbai: this directory is not linked to a kanbai project. Run /kanbai-init to link it. Do not mention this again unless asked."
